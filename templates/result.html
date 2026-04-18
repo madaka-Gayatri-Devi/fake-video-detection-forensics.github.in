@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block nav_links %}
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('upload_file') }}">Upload another</a>
+<a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+{% endblock %}
+{% block content %}
+<div class="card card-wide text-center">
+  <h1>Prediction result</h1>
+  <p>The video is classified as <span class="result-badge {{ prediction|lower }}">{{ prediction }}</span> with <strong>{{ confidence }}%</strong> confidence.</p>
+  <p class="prob-breakdown">REAL: {{ prob_real|default(0) }}% &nbsp;|&nbsp; FAKE: {{ prob_fake|default(0) }}%</p>
+  <div class="result-video">
+    <video controls>
+      <source src="{{ url_for('uploaded_file', filename=filename) }}" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="result-actions">
+    <a href="{{ url_for('home') }}" class="btn btn-ghost">Home</a>
+    <a href="{{ url_for('upload_file') }}" class="btn btn-primary">Upload another video</a>
+  </div>
+</div>
+{% endblock %}

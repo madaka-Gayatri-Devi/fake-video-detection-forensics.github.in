@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+uploads/
+*.db
+*.sqlite3
+df_model.pt

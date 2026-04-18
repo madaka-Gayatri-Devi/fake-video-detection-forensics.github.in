@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div style="display:flex; gap:1.75rem; width:100%; max-width:1040px;">
+  <aside style="flex:0 0 240px; background:rgba(15,23,42,0.9); border-radius:16px; border:1px solid rgba(148,163,184,0.35); padding:1.5rem 1.25rem; box-shadow:0 20px 40px rgba(0,0,0,0.45);">
+    <h2 style="margin:0 0 1.25rem; font-size:1.05rem; font-weight:600; color:#e5e7eb; letter-spacing:0.04em; text-transform:uppercase;">Portal</h2>
+    <nav style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.95rem;">
+      <a href="{{ url_for('dashboard') }}" style="padding:0.55rem 0.75rem; border-radius:10px; text-decoration:none; color:#cbd5f5; border:1px solid rgba(148,163,184,0.35);">Overview</a>
+      <a href="{{ url_for('upload_file') }}" style="padding:0.55rem 0.75rem; border-radius:10px; text-decoration:none; color:#cbd5f5; border:1px solid rgba(148,163,184,0.25);">Predictor</a>
+      <a href="{{ url_for('contact') }}" style="padding:0.55rem 0.75rem; border-radius:10px; text-decoration:none; color:#e5e7eb; background:rgba(34,211,238,0.13); border:1px solid rgba(34,211,238,0.4); font-weight:500;">Support</a>
+    </nav>
+    <div style="margin-top:1.75rem; padding:0.9rem 0.75rem; border-radius:12px; background:rgba(15,23,42,0.9); border:1px dashed rgba(148,163,184,0.35); font-size:0.8rem; color:#9ca3af; line-height:1.4;">
+      Logged in as
+      <span style="display:block; margin-top:0.25rem; font-weight:600; color:#e5e7eb;">{{ session.get('username', 'user') }}</span>
+    </div>
+  </aside>
+
+  <section style="flex:1; display:flex; flex-direction:column; gap:1.25rem;">
+    <div class="card card-wide" style="max-width:none;">
+      <h1>Contact us</h1>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> ishrath@gmail.com</li>
+        <li><strong>Phone:</strong> 8974360551</li>
+      </ul>
+      <p class="text-center"><a href="{{ url_for('home') }}">Back to home</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>AI-Based Deepfake Detection for Digital Forensics</h1>
+  <p class="subtitle">Upload videos to detect synthetic or manipulated content using deep learning. Trust the result.</p>
+  <div class="hero-actions">
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Login</a>
+    <a href="{{ url_for('signup') }}" class="btn btn-outline">Sign up</a>
+    <a href="{{ url_for('contact') }}" class="btn btn-ghost">Contact us</a>
+  </div>
+</div>
+{% endblock %}
